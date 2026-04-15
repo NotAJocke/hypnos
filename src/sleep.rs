@@ -49,7 +49,7 @@ pub fn calculate_bedtimes(sleep_start: DateTime<Local>, wake: DateTime<Local>) -
             SleepTime {
                 time,
                 duration,
-                recommended: i == 5,
+                recommended: i == 5 || i == 6,
             }
         })
         .collect()
