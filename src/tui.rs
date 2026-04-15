@@ -64,6 +64,8 @@ impl App {
                     match key.code {
                         KeyCode::Esc | KeyCode::Char('q') => break,
                         KeyCode::Tab | KeyCode::BackTab => self.mode = self.mode.next(),
+                        KeyCode::Char('+') => self.sleep_delay += 5,
+                        KeyCode::Char('-') => self.sleep_delay = self.sleep_delay.saturating_sub(5),
                         KeyCode::Backspace if self.mode == Mode::WakeAt => {
                             self.wake_input.pop();
                         }
@@ -118,9 +120,10 @@ impl App {
             Mode::WakeAt => self.render_wake_at(frame, chunks[2]),
         }
 
-        let help =
-            Paragraph::new("Tab: switch mode   q/Esc: quit   Wake At mode: type HHMM or HH:MM")
-                .block(Block::default().borders(Borders::ALL).title("Keys"));
+        let help = Paragraph::new(
+            "+/-: delay (+/-5min)  Tab: switch mode  q/Esc: quit  Wake At: type HHMM or HH:MM",
+        )
+        .block(Block::default().borders(Borders::ALL).title("Keys"));
         frame.render_widget(help, chunks[3]);
     }
 
