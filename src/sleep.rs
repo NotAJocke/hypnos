@@ -40,12 +40,12 @@ pub fn calculate_wake_times(fall_asleep_at: DateTime<Local>) -> Vec<SleepTime> {
         .collect()
 }
 
-pub fn calculate_bedtimes(sleep_start: DateTime<Local>, wake: DateTime<Local>) -> Vec<SleepTime> {
+pub fn calculate_bedtimes(sleep_start: DateTime<Local>, _wake: DateTime<Local>) -> Vec<SleepTime> {
     (MIN_CYCLES..=MAX_CYCLES)
         .rev()
         .map(|i| {
             let time = sleep_start - SLEEP_CYCLE * i as i32;
-            let duration = wake - time;
+            let duration = SLEEP_CYCLE * i as i32;
             SleepTime {
                 time,
                 duration,
